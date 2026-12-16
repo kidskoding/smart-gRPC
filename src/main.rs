@@ -1,22 +1,26 @@
+use std::time::Duration;
+
 use dotenvy::dotenv;
 use rig::client::ProviderClient;
-use rig::providers::openai;
+use rig::providers::openai::{self, CompletionsClient};
 use tonic::transport::Server;
 use tonic_reflection::server::Builder;
 
-use smart_grpc::my_sentinel::MySentinel;
-use smart_grpc::proto;
-use smart_grpc::proto::smart_sentinel_server::SmartSentinelServer;
+use smart_grpc::judge::OpenAiJudge;
+use smart_grpc::proto::{self, smart_sentinel_server::SmartSentinelServer};
+use smart_grpc::sentinel::Sentinel;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     dotenv().ok();
 
-    let openai_client = openai::Client::from_env();
+    let client = CompletionsClient::from_env();
+    let sentinel = Sentinel::new(
+        OpenAiJudge::new(&client, openai::GPT_4O),
+        Duration::from_secs(10),
+    );
 
     let addr = "[::1]:8000".parse()?;
-    let sentinel = MySentinel { openai_client };
-
     println!("gRPC server starting at [::1]:8000!");
 
     let reflection_service = Builder::configure()
