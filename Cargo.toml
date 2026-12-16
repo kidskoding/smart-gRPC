@@ -1,7 +1,10 @@
 [package]
-name = "smart-gRPC"
+name = "smart-grpc"
 version = "0.1.0"
 edition = "2024"
+description = "A gRPC service that checks transactions against policies with an LLM"
+license = "MIT"
+repository = "https://github.com/kidskoding/smart-grpc"
 
 [dependencies]
 dotenvy = "0.15.7"

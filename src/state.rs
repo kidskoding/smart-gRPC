@@ -1,5 +1,5 @@
-use qdrant_client::qdrant::QueryPointsBuilder;
 use qdrant_client::Qdrant;
+use qdrant_client::qdrant::QueryPointsBuilder;
 use rig::client::{EmbeddingsClient, ProviderClient};
 use rig::providers::openai::{self, TEXT_EMBEDDING_3_SMALL};
 use rig_qdrant::QdrantVectorStore;
