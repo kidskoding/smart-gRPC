@@ -8,11 +8,17 @@ service SmartSentinel {
 
 message TransactionRequest {
   string user_id = 1;
-  double amount = 2;
-  string merchant = 3;
-  string currency = 4;
-  string location = 5;
-  int32 user_account_age = 6;
+  // In the currency's smallest unit, so 1999 USD is $19.99.
+  int64 amount_minor = 2;
+  // ISO 4217, like "USD".
+  string currency = 3;
+  string merchant = 4;
+  // Like "groceries", "gambling" or "crypto".
+  string merchant_category = 5;
+  // ISO 3166-1 alpha-2, like "US". Empty when unknown.
+  string country = 6;
+  string home_country = 7;
+  uint32 account_age_days = 8;
 }
 
 enum Decision {
@@ -24,9 +30,10 @@ enum Decision {
 
 enum Source {
   SOURCE_UNSPECIFIED = 0;
-  SOURCE_MODEL = 1;
+  SOURCE_RULES = 1;
+  SOURCE_MODEL = 2;
   // The model failed or timed out, so the transaction goes to review.
-  SOURCE_FALLBACK = 2;
+  SOURCE_FALLBACK = 3;
 }
 
 message Verdict {
