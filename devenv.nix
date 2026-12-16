@@ -2,7 +2,6 @@
   languages.rust = {
     enable = true;
     channel = "nightly";
-    version = "2026-12-10";
   };
 
   packages = with pkgs; [
