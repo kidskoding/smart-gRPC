@@ -40,13 +40,24 @@ pub struct OpenAiJudge {
 }
 
 impl OpenAiJudge {
-    pub fn new(client: &CompletionsClient, model: &str, policies: &[Policy]) -> Self {
-        let extractor = client
+    /// `base_url` points at any OpenAI-compatible API, like Ollama's. `None` means OpenAI.
+    pub fn new(
+        api_key: &str,
+        base_url: Option<&str>,
+        model: &str,
+        policies: &[Policy],
+    ) -> Result<Self, JudgeError> {
+        let mut builder = CompletionsClient::builder().api_key(api_key);
+        if let Some(base_url) = base_url {
+            builder = builder.base_url(base_url);
+        }
+        let extractor = builder
+            .build()?
             .extractor::<Judgment>(model)
             .preamble(&preamble(policies))
             .retries(1)
             .build();
-        Self { extractor }
+        Ok(Self { extractor })
     }
 }
 

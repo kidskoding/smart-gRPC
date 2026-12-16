@@ -1,5 +1,5 @@
 use std::collections::BTreeSet;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use tonic::{Request, Response, Status};
 
@@ -147,7 +147,17 @@ impl<J: Judge> SmartSentinel for Sentinel<J> {
     ) -> Result<Response<Verdict>, Status> {
         let tx = request.into_inner();
         validate(&tx)?;
-        Ok(Response::new(self.verdict(&tx).await))
+        let started = Instant::now();
+        let verdict = self.verdict(&tx).await;
+        tracing::info!(
+            user_id = tx.user_id,
+            decision = ?verdict.decision(),
+            source = ?verdict.source(),
+            policies = ?verdict.policy_ids,
+            elapsed_ms = started.elapsed().as_millis(),
+            "inspected",
+        );
+        Ok(Response::new(verdict))
     }
 }
 
