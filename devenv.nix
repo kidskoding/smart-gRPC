@@ -1,7 +1,8 @@
 {pkgs, ...}: {
   languages.rust = {
     enable = true;
-    toolchainFile = ./rust-toolchain.toml;
+    channel = "nightly";
+    version = "2026-12-10";
   };
 
   packages = with pkgs; [

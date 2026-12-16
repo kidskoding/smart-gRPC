@@ -14,9 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
-      - run: rustup toolchain install
+      - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v16
+        with:
+          name: devenv
+      - run: nix profile install nixpkgs#devenv
       - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --check
-      - run: cargo clippy --all-targets --locked
-      - run: cargo test --locked
+      - run: devenv shell -- cargo fmt --check
+      - run: devenv shell -- cargo clippy --all-targets --locked
+      - run: devenv shell -- cargo test --locked
