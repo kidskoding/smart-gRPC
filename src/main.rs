@@ -7,6 +7,7 @@ use tonic::transport::Server;
 use tonic_reflection::server::Builder;
 
 use smart_grpc::judge::OpenAiJudge;
+use smart_grpc::policy;
 use smart_grpc::proto::{self, smart_sentinel_server::SmartSentinelServer};
 use smart_grpc::sentinel::Sentinel;
 
@@ -14,11 +15,10 @@ use smart_grpc::sentinel::Sentinel;
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     dotenv().ok();
 
+    let policies = policy::load("policies.toml")?;
     let client = CompletionsClient::from_env();
-    let sentinel = Sentinel::new(
-        OpenAiJudge::new(&client, openai::GPT_4O),
-        Duration::from_secs(10),
-    );
+    let judge = OpenAiJudge::new(&client, openai::GPT_4O, &policies);
+    let sentinel = Sentinel::new(policies, Some(judge), Duration::from_secs(10));
 
     let addr = "[::1]:8000".parse()?;
     println!("gRPC server starting at [::1]:8000!");

@@ -1,0 +1,26 @@
+# Policies with a `when` table are checked in code, before the model sees the
+# transaction. The model reads every policy and can only make a decision
+# stricter than what the checks found.
+
+[[policy]]
+id = "new-account-limit"
+text = "Deny payments over $1,000 from accounts younger than 30 days."
+action = "deny"
+when = { currency = "USD", amount_over = 100000, account_younger_than_days = 30 }
+
+[[policy]]
+id = "blocked-categories"
+text = "Deny payments to gambling and crypto merchants."
+action = "deny"
+when = { merchant_category_in = ["gambling", "crypto"] }
+
+[[policy]]
+id = "abroad"
+text = "Send payments made outside the cardholder's home country to review."
+action = "review"
+when = { abroad = true }
+
+[[policy]]
+id = "disguised-merchant"
+text = "Deny payments to merchants that look like gambling or crypto but are listed under another category."
+action = "deny"
