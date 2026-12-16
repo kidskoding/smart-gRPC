@@ -1534,12 +1534,15 @@ dependencies = [
  "dotenvy",
  "prost",
  "rig-core",
+ "schemars",
  "serde",
+ "serde_json",
  "tokio",
  "tonic",
  "tonic-prost",
  "tonic-prost-build",
  "tonic-reflection",
+ "tracing",
 ]
 
 [[package]]

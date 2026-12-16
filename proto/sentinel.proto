@@ -1,20 +1,39 @@
 syntax = "proto3";
-package sentinel;
+
+package sentinel.v1;
 
 service SmartSentinel {
-  rpc Inspect (TransactionRequest) returns (AgentDecision);
+  rpc Inspect(TransactionRequest) returns (Verdict);
 }
 
 message TransactionRequest {
-    string user_id = 1;
-    double amount = 2;
-    string merchant = 3;
-    string currency = 4;
-    string location = 5;
-    int32 user_account_age = 6;
+  string user_id = 1;
+  double amount = 2;
+  string merchant = 3;
+  string currency = 4;
+  string location = 5;
+  int32 user_account_age = 6;
 }
 
-message AgentDecision {
-    bool allowed = 1;
-    string reasoning = 2;
+enum Decision {
+  DECISION_UNSPECIFIED = 0;
+  DECISION_ALLOW = 1;
+  DECISION_REVIEW = 2;
+  DECISION_DENY = 3;
+}
+
+enum Source {
+  SOURCE_UNSPECIFIED = 0;
+  SOURCE_MODEL = 1;
+  // The model failed or timed out, so the transaction goes to review.
+  SOURCE_FALLBACK = 2;
+}
+
+message Verdict {
+  Decision decision = 1;
+  // 0 to 100. Only set when the model answered.
+  optional uint32 risk_score = 2;
+  repeated string policy_ids = 3;
+  string reasoning = 4;
+  Source source = 5;
 }
