@@ -20,7 +20,8 @@ impl SmartSentinel for MySentinel {
     ) -> Result<Response<AgentDecision>, Status> {
         let tx = request.into_inner();
 
-        let agent = self.openai_client
+        let agent = self
+            .openai_client
             .agent(GPT_4O)
             .preamble(
                 "You are a banking security sentinel. \

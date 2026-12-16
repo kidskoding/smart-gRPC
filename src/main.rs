@@ -4,9 +4,9 @@ use rig::providers::openai;
 use tonic::transport::Server;
 use tonic_reflection::server::Builder;
 
-use smart_gRPC::my_sentinel::MySentinel;
-use smart_gRPC::proto::smart_sentinel_server::SmartSentinelServer;
-use smart_gRPC::proto;
+use smart_grpc::my_sentinel::MySentinel;
+use smart_grpc::proto;
+use smart_grpc::proto::smart_sentinel_server::SmartSentinelServer;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
