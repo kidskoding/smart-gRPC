@@ -9,6 +9,16 @@
     alejandra
     grpcurl
     protobuf
+
+    bacon
+    cargo-cache
+    cargo-chef
+    cargo-flamegraph
+    cargo-generate
+    cargo-info
+    cargo-seek
+    irust
+    rusty-man
   ];
 
   git-hooks.hooks = {
